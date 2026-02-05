@@ -1,0 +1,36 @@
+ORG 0000H
+MOV 50H, #22H
+MOV 51H, #53H
+MOV R0, 50H        
+MOV R1, 51H        
+
+COMPARE:
+MOV A, R0
+JZ A_ZERO         
+
+MOV A, R1
+JZ B_ZERO          
+
+DEC R0           
+DEC R1             
+SJMP COMPARE
+
+A_ZERO:
+MOV A, R1
+JZ EQUAL 
+ ; 50H < 51H         
+MOV R7, #0FFH
+SJMP STOP
+
+B_ZERO:
+ ; 50H > 51H
+MOV R7, #01H 
+SJMP STOP
+
+EQUAL:
+ ; 50H = 51H
+MOV R7, #00H 
+
+STOP:
+SJMP STOP
+END

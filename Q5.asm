@@ -1,0 +1,38 @@
+ORG 0000H
+
+MOV R0, #040H     
+MOV R1, #040H      
+
+LOOP:
+MOV A, @R0         
+CJNE R0, #060H, CHECK_FF  
+SJMP FILL_ZERO             
+
+CHECK_FF:
+CJNE A, #0FFH, COPY_BYTE  
+
+INC R0  
+SJMP LOOP
+
+COPY_BYTE:
+MOV @R1, A   
+INC R0        
+INC R1             
+SJMP LOOP
+
+FILL_ZERO:
+CLR A      
+
+ZERO_LOOP:
+CJNE R1, #060H, STORE_ZERO ;
+SJMP DONE
+
+STORE_ZERO:
+MOV @R1, A               
+INC R1                    
+SJMP ZERO_LOOP
+
+DONE:
+HERE:
+SJMP HERE               
+END
